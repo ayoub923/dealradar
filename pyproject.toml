@@ -1,0 +1,21 @@
+# 1) Comment construire le package : pip délègue à "hatchling" (cours, slide 23)
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# 2) Les informations sur le projet (les "métadonnées")
+[project]
+name = "dealradar"
+version = "0.1.0"
+description = "Assistant gratuit pour trouver et évaluer les voitures d'occasion."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Ayoub ERRAHMANI" },
+    { name = "Samuel DARMALINGON" },
+]
+dependencies = []
+
+# 3) Où se trouve le code du package
+[tool.hatch.build.targets.wheel]
+packages = ["src/dealradar"]
