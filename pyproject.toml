@@ -16,6 +16,13 @@ authors = [
 ]
 dependencies = []
 
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "sphinx",
+    "furo",
+]
 # 3) Où se trouve le code du package
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/dealradar"]

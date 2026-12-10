@@ -7,3 +7,5 @@ dist/
 .pytest_cache/
 .coverage*
 .DS_Store
+doc/_build/
+doc/build/
