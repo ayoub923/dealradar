@@ -14,7 +14,9 @@ authors = [
     { name = "Ayoub ERRAHMANI" },
     { name = "Samuel DARMALINGON" },
 ]
-dependencies = []
+dependencies = [
+    "cyclopts>=5",
+]
 
 [project.optional-dependencies]
 dev = [
@@ -22,6 +24,10 @@ dev = [
     "sphinx",
     "furo",
 ]
+
+[project.scripts]
+dealradar = "dealradar.cli:main"
+
 # 3) Où se trouve le code du package
 
 [tool.hatch.build.targets.wheel]
