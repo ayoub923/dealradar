@@ -9,7 +9,7 @@ name = "dealradar"
 version = "0.1.0"
 description = "Assistant gratuit pour trouver et évaluer les voitures d'occasion."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [
     { name = "Ayoub ERRAHMANI" },
     { name = "Samuel DARMALINGON" },
