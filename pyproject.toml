@@ -26,3 +26,7 @@ dev = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/dealradar"]
+
+[tool.pytest.ini_options]
+addopts = "--doctest-modules"
+testpaths = ["tests", "src/dealradar"]
