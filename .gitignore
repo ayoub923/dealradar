@@ -9,3 +9,5 @@ dist/
 .DS_Store
 doc/_build/
 doc/build/
+logs/
+*.log
