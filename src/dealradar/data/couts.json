@@ -1,0 +1,11 @@
+{
+    "date_des_prix": "2026-12-17",
+    "km_par_an": 11600,
+    "decote_par_an": 0.09,
+    "energies": {
+        "essence": {"pour_100_km": 6.8, "prix_unite": 1.89, "entretien_par_an": 1400},
+        "diesel": {"pour_100_km": 5.9, "prix_unite": 1.94, "entretien_par_an": 1400},
+        "gaz": {"pour_100_km": 8.5, "prix_unite": 1.09, "entretien_par_an": 1400},
+        "electrique": {"pour_100_km": 17, "prix_unite": 0.2, "entretien_par_an": 400}
+    }
+}
