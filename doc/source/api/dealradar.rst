@@ -12,6 +12,14 @@ dealradar.affaire module
    :show-inheritance:
    :undoc-members:
 
+dealradar.analyse module
+------------------------
+
+.. automodule:: dealradar.analyse
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 dealradar.cli module
 --------------------
 
