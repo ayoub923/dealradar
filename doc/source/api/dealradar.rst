@@ -44,6 +44,14 @@ dealradar.journal module
    :show-inheritance:
    :undoc-members:
 
+dealradar.prix module
+---------------------
+
+.. automodule:: dealradar.prix
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 Module contents
 ---------------
 
