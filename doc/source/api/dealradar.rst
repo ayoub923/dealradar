@@ -20,6 +20,14 @@ dealradar.critair module
    :show-inheritance:
    :undoc-members:
 
+dealradar.defauts module
+------------------------
+
+.. automodule:: dealradar.defauts
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 dealradar.donnees module
 ------------------------
 
