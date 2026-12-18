@@ -65,6 +65,52 @@ def critair(
     return 0
 
 
+@app.command
+def entrainer(
+    fichier: str,
+    sortie: str = "modele.joblib",
+    *,
+    verbose: bool = False,
+    log_file: str | None = None,
+) -> int:
+    """Entraîne le modèle de prix sur votre propre fichier d'annonces.
+
+    Args:
+        fichier: Fichier CSV avec les colonnes marque, modele, annee, km,
+            carburant et prix.
+        sortie: Fichier dans lequel enregistrer le modèle entraîné.
+        verbose: Affiche aussi les messages de log détaillés.
+        log_file: Fichier dans lequel écrire aussi les logs.
+
+    Returns:
+        Le code de sortie : 0 si tout va bien, 1 en cas d'erreur.
+    """
+    configurer_logging("INFO" if verbose else "WARNING", log_file)
+    logger.info("Commande entrainer : fichier=%s, sortie=%s", fichier, sortie)
+
+    # Import ici et pas en haut : scikit-learn est long à charger, et les
+    # autres commandes n'en ont pas besoin.
+    from dealradar.donnees import charger_annonces
+    from dealradar.prix import EstimateurPrix, evaluer, sauvegarder_estimateur
+
+    try:
+        annonces = charger_annonces(fichier).dropna()
+        if len(annonces) < 20:
+            raise ValueError("Il faut au moins 20 annonces complètes.")
+        scores = evaluer(annonces)
+        sauvegarder_estimateur(EstimateurPrix(annonces), sortie)
+    except (OSError, ValueError) as erreur:
+        print(f"Erreur : {erreur}", file=sys.stderr)
+        return 1
+
+    print(f"Annonces utilisées : {len(annonces)}")
+    print(f"Erreur moyenne     : {scores['erreur_moyenne']:.0f} €")
+    print(f"Score R²           : {scores['r2']}")
+    print(f"Modèle enregistré  : {sortie}")
+    return 0
+
+
+
 def main() -> None:
     """Point d'entrée de la commande ``dealradar``."""
     sys.exit(app())
