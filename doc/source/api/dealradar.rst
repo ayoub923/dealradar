@@ -68,6 +68,14 @@ dealradar.frais module
    :show-inheritance:
    :undoc-members:
 
+dealradar.interface module
+--------------------------
+
+.. automodule:: dealradar.interface
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 dealradar.journal module
 ------------------------
 
