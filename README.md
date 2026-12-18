@@ -4,121 +4,198 @@
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
 
-**dealradar** est un package Python gratuit et open source qui aide à acheter une
-voiture d'occasion en toute connaissance de cause.
+**dealradar** est un package Python gratuit et open source qui répond à une question :
+**cette voiture d'occasion est-elle une bonne affaire ?**
 
-Cette version calcule la **vignette Crit'Air** d'un véhicule, indispensable pour savoir
-s'il pourra circuler dans les zones à faibles émissions (ZFE) des grandes villes. Elle
-s'utilise en **ligne de commande** ou depuis **Python**.
+Il s'utilise de trois façons : dans une **page web**, en **ligne de commande** ou
+directement **en Python**.
+
+![Interface web de dealradar](doc/images/interface.png)
+
+**Sommaire** : [Fonctionnalités](#-fonctionnalités) · [Installation](#-installation) ·
+[Interface web](#-interface-web) · [Ligne de commande](#-ligne-de-commande) ·
+[Package Python](#-package-python) · [Tests](#-tests) · [Documentation](#-documentation)
 
 ## ✨ Fonctionnalités
 
-| Fonctionnalité | État |
+| Fonctionnalité | Module |
 |---|---|
-| Package Python installable (`pip install`) | ✅ |
-| Calcul de la vignette Crit'Air | ✅ |
-| Interface en ligne de commande (`dealradar`) | ✅ |
-| Logging configurable (terminal et fichier) | ✅ |
-| Tests unitaires et tests de documentation | ✅ |
-| Tests automatiques sur GitHub (Linux et Windows) | ✅ |
-| Documentation Sphinx | ✅ |
+| Estimation du juste prix par machine learning | `prix.py` |
+| Verdict : bonne affaire, prix correct, trop cher, offre suspecte | `affaire.py` |
+| Défauts connus à vérifier, avec leur source | `defauts.py` |
+| Vignette Crit'Air | `critair.py` |
+| Prix de la carte grise dans les 18 régions | `frais.py` |
+| Coût réel sur plusieurs années | `cout.py` |
+| Analyse complète d'une annonce | `analyse.py` |
 
 ## 📦 Installation
 
 Python **3.11 ou plus récent** est nécessaire.
 
-1. Récupérer le projet :
+**1. Récupérer le projet et créer un environnement virtuel**
 
 ```bash
 git clone https://github.com/ayoub923/dealradar.git
 cd dealradar
-```
-
-2. Créer et activer un environnement virtuel :
-
-```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows : .venv\Scripts\activate
 ```
 
-3. Installer le package :
+**2. Installer le package**
 
-```bash
-pip install -e .                 # utilisation
-pip install -e ".[dev]"          # + outils de développement (tests, documentation)
-```
+| Commande | Contenu |
+|---|---|
+| `pip install -e ".[interface]"` | le package, la ligne de commande et l'interface web |
+| `pip install -e .` | la même chose, sans l'interface web |
+| `pip install -e ".[dev]"` | tout, avec les outils de test et de documentation |
 
-4. Vérifier l'installation :
+**3. Vérifier**
 
 ```bash
 dealradar --version
 ```
 
-> 💡 **macOS** : évitez de placer le projet dans un dossier synchronisé par iCloud
-> (Documents, Bureau). iCloud peut abîmer l'environnement virtuel et provoquer
-> l'erreur `No module named 'dealradar'`.
+Il est aussi possible d'installer le package sans récupérer le projet :
 
-## 💻 Utilisation en ligne de commande
+```bash
+pip install "dealradar[interface] @ git+https://github.com/ayoub923/dealradar.git"
+```
+
+> 💡 Évitez de placer le projet dans un dossier synchronisé (iCloud, OneDrive) : cela peut
+> abîmer l'environnement virtuel et provoquer l'erreur `No module named 'dealradar'`.
+
+## 🎨 Interface web
+
+```bash
+dealradar interface
+```
+
+La page s'ouvre dans le navigateur, à l'adresse `http://localhost:8501`. Pour l'arrêter,
+faire **Ctrl + C** dans le terminal.
+
+1. **À gauche**, remplir l'annonce (marque, modèle, carburant, année, kilométrage, prix) et
+   les informations de l'acheteur (région, chevaux fiscaux).
+2. **À droite**, le verdict et les chiffres se mettent à jour à chaque changement.
+
+| Onglet | Contenu |
+|---|---|
+| **Prix du marché** | la voiture placée parmi les annonces du même modèle |
+| **Coût sur 5 ans** | achat, carte grise, énergie, entretien et revente |
+| **À vérifier** | les défauts connus, avec un conseil et un lien vers la source |
+
+L'interface ne fait aucun calcul elle-même : elle utilise la même fonction que la ligne de
+commande, et donne donc les mêmes résultats.
+
+## 💻 Ligne de commande
+
+| Commande | Rôle |
+|---|---|
+| `dealradar analyse` | analyse complète d'une annonce |
+| `dealradar critair` | vignette Crit'Air seule |
+| `dealradar entrainer` | entraîne le modèle de prix sur vos propres annonces |
+| `dealradar interface` | ouvre l'interface web |
+| `dealradar --help` | aide (aussi disponible pour chaque commande) |
+
+### Analyser une annonce
+
+```text
+$ dealradar analyse --marque Peugeot --modele 308 --annee 2017 --km 87000 --carburant essence --prix 11490 --region "Île-de-France" --cv 6
+
+🚗 Peugeot 308 · 2017 · 87 000 km · essence
+──────────────────────────────────────────────────
+💰 Prix demandé        : 11 490 €
+📊 Juste prix estimé   : 11 800 € (écart : -2,6 %)
+🎯 Verdict             : PRIX CORRECT
+🍃 Crit'Air            : 1
+📄 Carte grise         : 427 €
+💸 Coût réel sur 5 ans : 19 201 €
+
+🔧 À vérifier avant d'acheter :
+   - courroie de distribution du moteur 1.2 PureTech (environ 1 700 €)
+     Demander la facture de remplacement de la courroie.
+
+Estimations indicatives : elles ne remplacent pas un contrôle du véhicule.
+```
+
+La puissance fiscale (`--cv`) se trouve à la case P.6 de la carte grise.
+
+### Connaître la vignette Crit'Air
 
 ```text
 $ dealradar critair diesel 2009
 Vignette Crit'Air : 3
-
-$ dealradar critair essence 2015
-Vignette Crit'Air : 1
-
-$ dealradar critair électrique
-Vignette Crit'Air : 0
-
-$ dealradar critair diesel 1995
-Véhicule non classé : il n'a droit à aucune vignette Crit'Air.
 ```
 
-Carburants acceptés : `essence`, `diesel`, `électrique`, `hydrogène`, `gpl`, `gnv`,
-`hybride`, `hybride rechargeable`… (majuscules et accents indifférents).
+### Utiliser de vraies annonces
 
-| Commande | Rôle |
-|---|---|
-| `dealradar critair CARBURANT [ANNEE]` | calcule la vignette Crit'Air |
-| `dealradar --help` | affiche l'aide |
-| `dealradar critair --help` | aide détaillée de la commande |
-| `dealradar --version` | affiche la version |
+Les annonces fournies avec le package sont **simulées**. Pour des prix plus réalistes,
+entraînez le modèle sur un fichier CSV avec les colonnes `marque`, `modele`, `annee`, `km`,
+`carburant` et `prix` :
+
+```bash
+dealradar entrainer mes_annonces.csv mon_modele.joblib
+```
+
+Ajoutez ensuite `--modele-prix mon_modele.joblib` à la commande `dealradar analyse`.
 
 ### Logging
+
+Les commandes `analyse`, `critair` et `entrainer` acceptent deux options :
 
 | Option | Effet |
 |---|---|
 | `--verbose` | affiche les messages détaillés (niveau INFO) |
 | `--log-file FICHIER` | écrit aussi les logs dans un fichier |
 
-```text
-$ dealradar critair essence 2015 --verbose --log-file logs/dealradar.log
-2026-12-17 10:29:41,869 | INFO     | dealradar.cli | Commande critair : carburant=essence, annee=2015
-2026-12-17 10:29:41,869 | INFO     | dealradar.critair | Crit'Air calculée : carburant=essence, année=2015 -> 1
-Vignette Crit'Air : 1
+## 🐍 Package Python
+
+Une seule fonction fait toute l'analyse :
+
+```python
+>>> from dealradar.analyse import analyser
+>>> resultat = analyser(
+...     marque="Peugeot", modele="308", annee=2017, km=87000,
+...     carburant="essence", prix=11490, region="Île-de-France", cv=6,
+... )
+>>> resultat.affaire.verdict
+'PRIX CORRECT'
+>>> resultat.cout.carte_grise
+427
+>>> resultat.defauts[0].titre
+'courroie de distribution du moteur 1.2 PureTech'
 ```
 
-## 🐍 Utilisation en Python
+Chaque calcul est aussi utilisable seul :
 
 ```python
 >>> from dealradar.critair import critair
 >>> critair("diesel", 2009)
 3
->>> critair("électrique")
-0
->>> critair("diesel", 1995) is None    # véhicule non classé
-True
+>>> from dealradar.frais import prix_carte_grise
+>>> prix_carte_grise("Bretagne", 5, 2020)
+313.76
+>>> from dealradar.affaire import juger_affaire
+>>> juger_affaire(9000, 10000).verdict
+'BONNE AFFAIRE'
 ```
 
-Pour afficher les logs du package dans un script :
+| Fonction | Rôle |
+|---|---|
+| `analyse.analyser` | analyse complète |
+| `prix.estimer_prix` | juste prix d'une voiture |
+| `affaire.juger_affaire` | écart et verdict |
+| `defauts.defauts_connus` | liste des défauts à vérifier |
+| `critair.critair` | vignette Crit'Air |
+| `frais.prix_carte_grise` | prix de la carte grise |
+| `cout.cout_reel` | coût réel sur plusieurs années |
+| `journal.configurer_logging` | affiche ou enregistre les logs |
+
+Le package n'affiche aucun log par défaut. Pour les activer :
 
 ```python
-from dealradar.journal import configurer_logging
-
-configurer_logging("INFO", fichier="logs/dealradar.log")
+>>> from dealradar.journal import configurer_logging
+>>> logger = configurer_logging("WARNING")  # ou "INFO", avec fichier="dealradar.log"
 ```
-
-Sans cet appel, dealradar n'affiche aucun log (bonne pratique pour une bibliothèque).
 
 ## 🧪 Tests
 
@@ -126,24 +203,15 @@ Sans cet appel, dealradar n'affiche aucun log (bonne pratique pour une biblioth�
 python -m pytest
 ```
 
-Cette commande lance :
-
-- les **tests unitaires** (`tests/`) : chaque année limite, chaque carburant, les erreurs,
-  le logging et la CLI ;
-- les **tests de documentation** (doctests) : les exemples `>>>` des docstrings sont
-  exécutés et vérifiés.
-
-Les tests tournent aussi **automatiquement sur GitHub** (GitHub Actions) à chaque push et
+Cette commande lance les **tests unitaires** (dossier `tests/`) et les **tests de
+documentation** (les exemples `>>>` des docstrings). Ils tournent aussi sur GitHub à chaque
 pull request, sous Linux et Windows, avec Python 3.11 à 3.14.
 
 ## 📚 Documentation
 
-La documentation est générée avec **Sphinx** à partir des docstrings :
-
 ```bash
-cd doc
-sphinx-apidoc -f -o source/api/ ../src/
-sphinx-build -b html source _build/html
+sphinx-apidoc -f -o doc/source/api src
+sphinx-build -b html doc/source doc/_build/html
 ```
 
 Puis ouvrir `doc/_build/html/index.html` dans un navigateur.
@@ -152,38 +220,51 @@ Puis ouvrir `doc/_build/html/index.html` dans un navigateur.
 
 ```text
 dealradar/
-├── pyproject.toml            # configuration du package
-├── README.md                 # ce fichier
-├── LICENSE                   # licence MIT
-├── src/dealradar/            # code du package
-│   ├── __init__.py
-│   ├── critair.py            # calcul de la vignette Crit'Air
-│   ├── journal.py            # configuration du logging
-│   └── cli.py                # interface en ligne de commande
-├── tests/                    # tests unitaires
-│   ├── test_critair.py
-│   └── test_cli.py
-├── doc/                      # documentation Sphinx
-└── .github/workflows/        # tests automatiques (GitHub Actions)
+├── pyproject.toml           # configuration du package
+├── README.md
+├── LICENSE
+├── src/dealradar/           # code du package
+│   ├── analyse.py           # rassemble tous les calculs
+│   ├── prix.py  affaire.py  defauts.py  critair.py  frais.py  cout.py
+│   ├── donnees.py           # chargement des annonces
+│   ├── journal.py           # configuration du logging
+│   ├── cli.py               # ligne de commande
+│   ├── interface.py         # interface web
+│   └── data/                # annonces, tarifs, défauts et coûts
+├── tests/                   # tests unitaires
+├── doc/                     # documentation Sphinx
+├── outils/                  # script qui génère les annonces d'exemple
+└── .github/workflows/       # tests automatiques sur GitHub
 ```
 
-## 🔭 Pistes d'évolution
+## ⚠️ Limites
 
-- estimation du **juste prix** d'une voiture par machine learning ;
-- **score de bonne affaire** d'une annonce ;
-- **défauts connus** par modèle et **coût réel** sur plusieurs années ;
-- calcul du **prix de la carte grise** selon la région.
+- Les annonces d'exemple sont **simulées** : les prix estimés sont des ordres de grandeur.
+- Avec ces annonces, **15 modèles** de voitures sont connus. Les autres demandent
+  d'entraîner le modèle sur vos données.
+- Un défaut affiché ne touche que certains moteurs : c'est un **point à vérifier**.
+- Les tarifs de carte grise et les prix des carburants sont ceux de **2026**.
+- Le coût réel ne compte ni l'assurance ni les réparations imprévues.
+
+## 📊 Sources des données
+
+| Donnée | Source |
+|---|---|
+| Tarifs de carte grise | [Service-Public](https://www.service-public.gouv.fr/particuliers/actualites/A18021) |
+| Kilométrage annuel moyen | [SDES](https://www.statistiques.developpement-durable.gouv.fr/40-millions-de-voitures-en-circulation-en-france-au-1er-janvier-2026) |
+| Entretien moyen | [Groupama](https://www.groupama.fr/assurance-auto/conseils/cout-entretien/) |
+| Défauts connus | lien dans chaque fiche de `defauts.json` |
 
 ## 👥 Auteurs
 
 Projet réalisé en binôme dans le cadre du cours de Packaging Python
 (M2 MLSD, Université Paris Cité) :
 
-- **Ayoub ERRAHMANI** — [@ayoub923](https://github.com/ayoub923)
-- **Samuel DARMALINGON** — [@samdmlg](https://github.com/samdmlg)
+- **Ayoub ERRAHMANI** : [@ayoub923](https://github.com/ayoub923)
+- **Samuel DARMALINGON** : [@samdmlg](https://github.com/samdmlg)
 
-Chaque fonctionnalité a été développée sur une branche dédiée, puis relue par l'autre
-membre du binôme via une pull request.
+Chaque fonctionnalité a été développée sur sa propre branche, puis ajoutée avec une pull
+request.
 
 ## 📄 Licence
 
