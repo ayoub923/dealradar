@@ -17,6 +17,7 @@ authors = [
 dependencies = [
     "cyclopts>=5",
     "pandas>=2.2",
+    "scikit-learn>=1.5",
 ]
 
 [project.optional-dependencies]
