@@ -1,0 +1,24 @@
+{
+    "annee": 2026,
+    "source": "https://www.service-public.gouv.fr/particuliers/actualites/A18021",
+    "tarifs": {
+        "Auvergne-Rhône-Alpes": 43.0,
+        "Bourgogne-Franche-Comté": 60.0,
+        "Bretagne": 60.0,
+        "Centre-Val de Loire": 60.0,
+        "Corse": 53.0,
+        "Grand Est": 60.0,
+        "Guadeloupe": 41.0,
+        "Guyane": 42.5,
+        "Hauts-de-France": 43.0,
+        "Île-de-France": 68.95,
+        "La Réunion": 60.0,
+        "Martinique": 53.0,
+        "Mayotte": 30.0,
+        "Normandie": 60.0,
+        "Nouvelle-Aquitaine": 58.0,
+        "Occitanie": 59.5,
+        "Pays de la Loire": 51.0,
+        "Provence-Alpes-Côte d'Azur": 60.0
+    }
+}

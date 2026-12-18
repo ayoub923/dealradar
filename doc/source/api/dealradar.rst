@@ -28,6 +28,14 @@ dealradar.donnees module
    :show-inheritance:
    :undoc-members:
 
+dealradar.frais module
+----------------------
+
+.. automodule:: dealradar.frais
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 dealradar.journal module
 ------------------------
 
