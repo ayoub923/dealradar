@@ -4,6 +4,14 @@ dealradar package
 Submodules
 ----------
 
+dealradar.affaire module
+------------------------
+
+.. automodule:: dealradar.affaire
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 dealradar.cli module
 --------------------
 
