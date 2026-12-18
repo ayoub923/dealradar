@@ -10,8 +10,11 @@ Exemples d'utilisation dans un terminal :
    dealradar --help
 """
 
+import importlib.util
 import logging
+import subprocess
 import sys
+from pathlib import Path
 
 from cyclopts import App
 
@@ -162,6 +165,35 @@ def analyse(
 
     print(rapport(resultat))
     return 0
+
+@app.command
+def interface() -> int:
+    """Ouvre l'interface web dans le navigateur.
+
+    Returns:
+        Le code de sortie : 0 si tout va bien, 1 en cas d'erreur.
+    """
+    if importlib.util.find_spec("streamlit") is None:
+        print(
+            'Erreur : Streamlit n\'est pas installé. Lancez : pip install -e ".[interface]"',
+            file=sys.stderr,
+        )
+        return 1
+
+    page = Path(__file__).parent / "interface.py"
+    commande = [sys.executable, "-m", "streamlit", "run", str(page)]
+    options = [
+        "--server.address=localhost",  # visible seulement sur cet ordinateur
+        "--browser.gatherUsageStats=false",  # n'envoie pas de statistiques
+        "--server.showEmailPrompt=false",  # ne demande pas d'adresse e-mail
+        "--client.toolbarMode=minimal",
+        "--theme.base=light",
+        "--theme.primaryColor=#2a78d6",
+    ]
+    try:
+        return subprocess.run(commande + options).returncode
+    except KeyboardInterrupt:
+        return 0
 
 
 def main() -> None:

@@ -22,10 +22,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+interface = [
+    "streamlit>=1.50",
+]
 dev = [
     "pytest",
     "sphinx",
     "furo",
+    "streamlit>=1.50",
 ]
 
 [project.scripts]
