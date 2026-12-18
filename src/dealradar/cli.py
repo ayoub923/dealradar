@@ -111,6 +111,61 @@ def entrainer(
 
 
 
+@app.command
+def analyse(
+    *,
+    marque: str,
+    modele: str,
+    annee: int,
+    km: int,
+    carburant: str,
+    prix: int,
+    region: str,
+    cv: int,
+    modele_prix: str | None = None,
+    verbose: bool = False,
+    log_file: str | None = None,
+) -> int:
+    """Analyse une annonce et dit si c'est une bonne affaire.
+
+    Args:
+        marque: Marque de la voiture, par exemple Peugeot.
+        modele: Modèle de la voiture, par exemple 308.
+        annee: Année de première mise en circulation.
+        km: Kilométrage.
+        carburant: Énergie : essence, diesel, électrique, gpl...
+        prix: Prix demandé dans l'annonce, en euros.
+        region: Région où vous habitez, par exemple Bretagne.
+        cv: Puissance fiscale (case P.6 de la carte grise).
+        modele_prix: Modèle créé avec la commande entrainer. Par défaut, les
+            annonces d'exemple sont utilisées.
+        verbose: Affiche aussi les messages de log détaillés.
+        log_file: Fichier dans lequel écrire aussi les logs.
+
+    Returns:
+        Le code de sortie : 0 si tout va bien, 1 en cas d'erreur.
+    """
+    configurer_logging("INFO" if verbose else "WARNING", log_file)
+    logger.info("Commande analyse : %s %s", marque, modele)
+
+    from dealradar.analyse import analyser, rapport
+    from dealradar.prix import charger_estimateur
+
+    try:
+        estimateur = charger_estimateur(modele_prix) if modele_prix else None
+        resultat = analyser(
+            marque, modele, annee, km, carburant, prix, region, cv, estimateur
+        )
+    except (OSError, ValueError) as erreur:
+        print(f"Erreur : {erreur}", file=sys.stderr)
+        return 1
+
+    print(rapport(resultat))
+    return 0
+
+
 def main() -> None:
     """Point d'entrée de la commande ``dealradar``."""
+    # Sous Windows, évite une erreur avec les emojis si on redirige l'affichage.
+    sys.stdout.reconfigure(encoding="utf-8")
     sys.exit(app())
