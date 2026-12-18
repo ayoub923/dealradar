@@ -20,6 +20,14 @@ dealradar.cli module
    :show-inheritance:
    :undoc-members:
 
+dealradar.cout module
+---------------------
+
+.. automodule:: dealradar.cout
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 dealradar.critair module
 ------------------------
 
