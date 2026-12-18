@@ -11,3 +11,4 @@ doc/_build/
 doc/build/
 logs/
 *.log
+*.joblib

@@ -9,7 +9,7 @@ sont des ordres de grandeur et non de vrais prix de marché.
 
 import logging
 from functools import lru_cache
-
+import joblib
 import pandas as pd
 from sklearn.compose import make_column_transformer
 from sklearn.ensemble import RandomForestRegressor
@@ -152,3 +152,36 @@ def estimer_prix(marque: str, modele: str, annee: int, km: int, carburant: str) 
         True
     """
     return estimateur_par_defaut().estimer(marque, modele, annee, km, carburant)
+
+def sauvegarder_estimateur(estimateur: EstimateurPrix, chemin: str) -> None:
+    """Enregistre un modèle entraîné dans un fichier.
+
+    Args:
+        estimateur: Modèle à enregistrer.
+        chemin: Fichier de sortie, par exemple ``"modele.joblib"``.
+    """
+    joblib.dump(estimateur, chemin)
+    logger.info("Modèle enregistré dans %s", chemin)
+
+
+def charger_estimateur(chemin: str) -> EstimateurPrix:
+    """Recharge un modèle enregistré par :func:`sauvegarder_estimateur`.
+
+    Attention : n'ouvrez que vos propres fichiers. Un fichier joblib piégé
+    peut exécuter du code sur l'ordinateur.
+
+    Args:
+        chemin: Fichier du modèle.
+
+    Returns:
+        Le modèle, prêt à estimer des prix.
+
+    Raises:
+        FileNotFoundError: Si le fichier n'existe pas.
+        ValueError: Si le fichier ne contient pas un modèle dealradar.
+    """
+    estimateur = joblib.load(chemin)
+    if not isinstance(estimateur, EstimateurPrix):
+        raise ValueError(f"{chemin} ne contient pas un modèle dealradar.")
+    logger.info("Modèle chargé depuis %s", chemin)
+    return estimateur
