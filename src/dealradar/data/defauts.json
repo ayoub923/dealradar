@@ -1,0 +1,112 @@
+[
+    {
+        "marque": "Peugeot",
+        "modeles": ["208"],
+        "carburant": "essence",
+        "annee_min": 2012,
+        "annee_max": 2024,
+        "titre": "courroie de distribution du moteur 1.2 PureTech",
+        "conseil": "Demander la facture de remplacement de la courroie.",
+        "cout": 1700,
+        "source": "https://www.quechoisir.org/actualite-voitures-puretech-mefiance-avec-les-voitures-d-occasion-n165272/"
+    },
+    {
+        "marque": "Peugeot",
+        "modeles": ["308"],
+        "carburant": "essence",
+        "annee_min": 2013,
+        "annee_max": 2024,
+        "titre": "courroie de distribution du moteur 1.2 PureTech",
+        "conseil": "Demander la facture de remplacement de la courroie.",
+        "cout": 1700,
+        "source": "https://www.quechoisir.org/actualite-voitures-puretech-mefiance-avec-les-voitures-d-occasion-n165272/"
+    },
+    {
+        "marque": "Peugeot",
+        "modeles": ["3008"],
+        "carburant": "essence",
+        "annee_min": 2015,
+        "annee_max": 2024,
+        "titre": "courroie de distribution du moteur 1.2 PureTech",
+        "conseil": "Demander la facture de remplacement de la courroie.",
+        "cout": 1700,
+        "source": "https://www.quechoisir.org/actualite-voitures-puretech-mefiance-avec-les-voitures-d-occasion-n165272/"
+    },
+    {
+        "marque": "Citroen",
+        "modeles": ["C3"],
+        "carburant": "essence",
+        "annee_min": 2012,
+        "annee_max": 2024,
+        "titre": "courroie de distribution du moteur 1.2 PureTech",
+        "conseil": "Demander la facture de remplacement de la courroie.",
+        "cout": 1700,
+        "source": "https://www.quechoisir.org/actualite-voitures-puretech-mefiance-avec-les-voitures-d-occasion-n165272/"
+    },
+    {
+        "marque": "Peugeot",
+        "modeles": ["208", "308", "3008"],
+        "carburant": "diesel",
+        "annee_min": 2013,
+        "annee_max": 2020,
+        "titre": "panne du système AdBlue",
+        "conseil": "Vérifier qu'aucun voyant AdBlue n'est allumé.",
+        "cout": 920,
+        "source": "https://www.quechoisir.org/actualite-additif-moteur-diesel-adblue-une-panne-qui-coute-cher-aux-automobilistes-n106922/"
+    },
+    {
+        "marque": "Citroen",
+        "modeles": ["C3"],
+        "carburant": "diesel",
+        "annee_min": 2013,
+        "annee_max": 2020,
+        "titre": "panne du système AdBlue",
+        "conseil": "Vérifier qu'aucun voyant AdBlue n'est allumé.",
+        "cout": 920,
+        "source": "https://www.quechoisir.org/actualite-additif-moteur-diesel-adblue-une-panne-qui-coute-cher-aux-automobilistes-n106922/"
+    },
+    {
+        "marque": "Renault",
+        "modeles": ["Clio", "Megane", "Captur"],
+        "carburant": "essence",
+        "annee_min": 2012,
+        "annee_max": 2016,
+        "titre": "surconsommation d'huile du moteur 1.2 TCe",
+        "conseil": "Contrôler le niveau d'huile et les factures d'entretien.",
+        "cout": 2200,
+        "source": "https://www.quechoisir.org/conseils-probleme-moteur-renault-dacia-1-2-tce-nissan-1-2-dig-t-et-mercedes-n67219/"
+    },
+    {
+        "marque": "Dacia",
+        "modeles": ["Duster"],
+        "carburant": "essence",
+        "annee_min": 2012,
+        "annee_max": 2016,
+        "titre": "surconsommation d'huile du moteur 1.2 TCe",
+        "conseil": "Contrôler le niveau d'huile et les factures d'entretien.",
+        "cout": 2200,
+        "source": "https://www.quechoisir.org/conseils-probleme-moteur-renault-dacia-1-2-tce-nissan-1-2-dig-t-et-mercedes-n67219/"
+    },
+    {
+        "marque": "Volkswagen",
+        "modeles": ["Golf", "Polo"],
+        "carburant": null,
+        "annee_min": 2008,
+        "annee_max": 2024,
+        "titre": "mécatronique de la boîte automatique DSG7",
+        "conseil": "Essayer la voiture en ville : la boîte ne doit pas donner d'à-coups.",
+        "cout": 1600,
+        "source": "https://autocopilot.fr/reparations/dsg7-dq200"
+    },
+    {
+        "marque": "Ford",
+        "modeles": ["Fiesta"],
+        "carburant": "essence",
+        "annee_min": 2012,
+        "annee_max": 2019,
+        "titre": "courroie de distribution du moteur 1.0 EcoBoost",
+        "conseil": "Demander la facture de remplacement de la courroie.",
+        "cout": 1700,
+        "source": "https://autocopilot.fr/reparations/ford-1-0-ecoboost"
+    }
+]
